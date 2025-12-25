@@ -1,0 +1,27 @@
+# Core Data Science
+numpy>=1.21.0
+pandas>=1.3.0
+
+# Visualization
+matplotlib>=3.4.0
+seaborn>=0.11.0
+plotly>=5.0.0
+
+# Statistical Models
+statsmodels>=0.13.0
+
+# Prophet (Facebook's Forecasting Library)
+prophet>=1.1.0
+
+# Deep Learning
+tensorflow>=2.8.0
+
+# Machine Learning Utilities
+scikit-learn>=1.0.0
+
+# Jupyter
+jupyter>=1.0.0
+notebook>=6.4.0
+
+# Utilities
+tqdm>=4.62.0
