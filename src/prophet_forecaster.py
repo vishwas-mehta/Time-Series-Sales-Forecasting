@@ -8,6 +8,7 @@ Prophet is Facebook's open-source forecasting library.
 
 import pandas as pd
 import numpy as np
+import logging
 from typing import Tuple, Optional, Union, List
 import warnings
 warnings.filterwarnings('ignore')
@@ -16,6 +17,10 @@ try:
     from prophet import Prophet
 except ImportError:
     from fbprophet import Prophet
+
+# Configure logging
+logger = logging.getLogger(__name__)
+logger.setLevel(logging.INFO)
 
 
 class ProphetForecaster:
