@@ -29,13 +29,32 @@ def calculate_metrics(actual: np.ndarray,
     -------
     Dict[str, float]
         Dictionary containing MAE, RMSE, MAPE, and R2
+        
+    Raises
+    ------
+    ValueError
+        If inputs are empty or have mismatched lengths
     """
     actual = np.array(actual).flatten()
     predicted = np.array(predicted).flatten()
     
+    # Input validation
+    if len(actual) == 0 or len(predicted) == 0:
+        raise ValueError("Input arrays cannot be empty")
+    
+    if len(actual) != len(predicted):
+        raise ValueError(f"Array lengths must match: actual={len(actual)}, predicted={len(predicted)}")
+    
+    # Check for zero values in actual for MAPE calculation
+    if np.any(actual == 0):
+        # Use a small epsilon to avoid division by zero
+        actual_safe = np.where(actual == 0, 1e-10, actual)
+        mape = np.mean(np.abs((actual - predicted) / actual_safe)) * 100
+    else:
+        mape = np.mean(np.abs((actual - predicted) / actual)) * 100
+    
     mae = mean_absolute_error(actual, predicted)
     rmse = np.sqrt(mean_squared_error(actual, predicted))
-    mape = np.mean(np.abs((actual - predicted) / actual)) * 100
     r2 = r2_score(actual, predicted)
     
     return {
