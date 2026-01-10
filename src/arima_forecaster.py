@@ -7,6 +7,7 @@ This module provides an ARIMA/SARIMA forecasting class for time series predictio
 
 import pandas as pd
 import numpy as np
+import logging
 from typing import Tuple, Optional, Union
 import warnings
 warnings.filterwarnings('ignore')
@@ -15,6 +16,10 @@ from statsmodels.tsa.arima.model import ARIMA
 from statsmodels.tsa.statespace.sarimax import SARIMAX
 from statsmodels.tsa.stattools import adfuller
 import itertools
+
+# Configure logging
+logger = logging.getLogger(__name__)
+logger.setLevel(logging.INFO)
 
 
 class ARIMAForecaster:
