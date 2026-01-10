@@ -8,8 +8,13 @@ time series data for forecasting models.
 
 import pandas as pd
 import numpy as np
+import logging
 from sklearn.preprocessing import MinMaxScaler
 from typing import Tuple, Optional
+
+# Configure logging
+logger = logging.getLogger(__name__)
+logger.setLevel(logging.INFO)
 
 
 def load_data(filepath: str) -> pd.DataFrame:
