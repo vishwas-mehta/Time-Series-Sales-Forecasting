@@ -134,9 +134,10 @@ Navigate to the `notebooks/` directory and run them in order:
 
 ## 📉 Model Evaluation Metrics
 
-- **MAE** (Mean Absolute Error)
-- **RMSE** (Root Mean Square Error)
-- **MAPE** (Mean Absolute Percentage Error)
+- **MAE** (Mean Absolute Error) - Average absolute difference between predictions and actual values
+- **RMSE** (Root Mean Square Error) - Square root of average squared errors
+- **MAPE** (Mean Absolute Percentage Error) - Percentage-based error metric
+- **R² Score** (Coefficient of Determination) - Proportion of variance explained by the model
 
 ## 🛠️ Technologies Used
 
