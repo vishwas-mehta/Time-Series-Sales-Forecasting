@@ -124,3 +124,18 @@ Thumbs.db
 # Logs
 logs/
 *.log
+
+# TensorFlow specific
+*.ckpt
+*.ckpt.*
+checkpoint
+saved_model/
+tensorboard_logs/
+
+# Prophet specific
+*.stan
+prophet_model.json
+
+# Temporary files
+*.tmp
+*.temp
