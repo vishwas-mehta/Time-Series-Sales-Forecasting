@@ -8,6 +8,7 @@ Uses TensorFlow/Keras for deep learning implementation.
 
 import numpy as np
 import pandas as pd
+import logging
 from typing import Tuple, Optional, Union
 import warnings
 warnings.filterwarnings('ignore')
@@ -19,6 +20,10 @@ from tensorflow.keras.models import Sequential
 from tensorflow.keras.layers import LSTM, Dense, Dropout
 from tensorflow.keras.callbacks import EarlyStopping, ReduceLROnPlateau
 from tensorflow.keras.optimizers import Adam
+
+# Configure logging
+logger = logging.getLogger(__name__)
+logger.setLevel(logging.INFO)
 
 
 class LSTMForecaster:
